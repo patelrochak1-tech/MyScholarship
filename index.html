@@ -1,0 +1,2784 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyScholarship.com | Learn, Earn &amp; Launch Your Career</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f8f6f1;
+  --bg-accent: radial-gradient(circle at 12% 10%, rgba(79,70,229,0.07), transparent 42%),
+               radial-gradient(circle at 88% 18%, rgba(16,185,129,0.07), transparent 38%);
+  --surface: #ffffff;
+  --surface-2: #f3f1eb;
+  --surface-glass: rgba(255, 255, 255, 0.84);
+  --text: #13172b;
+  --text-muted: #5a637a;
+  --border: #e4dfd5;
+  --border-strong: #cfc8ba;
+  --primary: #4338ca;
+  --primary-hover: #3730a3;
+  --primary-soft: #eef2ff;
+  --primary-glow: rgba(67, 56, 202, 0.22);
+  --emerald: #059669;
+  --emerald-soft: #d1fae5;
+  --emerald-text: #065f46;
+  --amber: #d97706;
+  --amber-soft: #fef3c7;
+  --amber-text: #92400e;
+  --rose: #e11d48;
+  --rose-soft: #ffe4e6;
+  --hero-grad: linear-gradient(135deg, #161838 0%, #312e81 48%, #0f766e 100%);
+  --shadow-sm: 0 2px 8px rgba(19, 23, 43, 0.05);
+  --shadow-md: 0 10px 28px rgba(19, 23, 43, 0.08);
+  --shadow-lg: 0 18px 42px rgba(19, 23, 43, 0.12);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+}
+
+html[data-theme="dark"] {
+  --bg: #0b1020;
+  --bg-accent: radial-gradient(circle at 12% 10%, rgba(99,102,241,0.14), transparent 45%),
+               radial-gradient(circle at 88% 18%, rgba(16,185,129,0.11), transparent 40%);
+  --surface: #131a2e;
+  --surface-2: #1b243d;
+  --surface-glass: rgba(19, 26, 46, 0.84);
+  --text: #f1f5f9;
+  --text-muted: #9aa5be;
+  --border: #25304d;
+  --border-strong: #37456b;
+  --primary: #6366f1;
+  --primary-hover: #818cf8;
+  --primary-soft: rgba(99, 102, 241, 0.16);
+  --primary-glow: rgba(99, 102, 241, 0.3);
+  --emerald: #10b981;
+  --emerald-soft: rgba(16, 185, 129, 0.16);
+  --emerald-text: #6ee7b7;
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.16);
+  --amber-text: #fcd34d;
+  --rose: #fb7185;
+  --rose-soft: rgba(244, 63, 94, 0.16);
+  --hero-grad: linear-gradient(135deg, #0b0f26 0%, #26236b 50%, #0d4f4b 100%);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.48);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  background-image: var(--bg-accent);
+  background-attachment: fixed;
+  color: var(--text);
+  line-height: 1.55;
+  min-height: 100vh;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+.hide { display: none !important; }
+.small { font-size: 13px; color: var(--text-muted); }
+
+/* Dynamic Animation Keyframes */
+@keyframes heroDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(18px, -10px, 0) scale(1.06); }
+}
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes barSheen {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  50% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+}
+@keyframes popIn {
+  0% { transform: scale(0.92); opacity: 0; }
+  70% { transform: scale(1.03); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes tickerSlide {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.anim-in {
+  animation: revealUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--stagger, 0) * 45ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Sticky Glass Navbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ico {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: -0.15em;
+  flex-shrink: 0;
+}
+
+.brand-mini {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 800;
+  font-size: 14.5px;
+  color: var(--text);
+  white-space: nowrap;
+  cursor: pointer;
+  padding-right: 6px;
+}
+.brand-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--hero-grad);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px var(--primary-glow);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.brand-mini:hover .brand-badge {
+  transform: rotate(-4deg) scale(1.06);
+  box-shadow: 0 6px 16px var(--primary-glow);
+}
+
+.search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+}
+.search-wrap .search-ico {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+  display: flex;
+}
+.search-wrap input[type=search] {
+  padding-left: 38px;
+}
+
+#nav {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+  padding: 2px 0;
+}
+#nav::-webkit-scrollbar { display: none; }
+
+#nav button {
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 6px 8.5px;
+  gap: 4.5px;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 12.5px;
+  box-shadow: none;
+}
+#nav button:hover {
+  background: var(--surface-2);
+  color: var(--text);
+  transform: none;
+  box-shadow: none;
+}
+#nav button.on {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+.topbar-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+}
+.icon-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Header Hero */
+header#mainHeader {
+  background: var(--hero-grad);
+  color: #fff;
+  padding: 36px 24px 74px;
+  position: relative;
+  overflow: hidden;
+  transition: padding 0.25s ease;
+}
+header#mainHeader::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 22% 25%, rgba(255,255,255,0.14), transparent 34%),
+    radial-gradient(circle at 78% 70%, rgba(16,185,129,0.24), transparent 38%),
+    radial-gradient(circle at 55% 15%, rgba(99,102,241,0.22), transparent 32%);
+  pointer-events: none;
+  animation: heroDrift 14s ease-in-out infinite;
+}
+.hero-orbit {
+  position: absolute;
+  right: -60px;
+  top: -70px;
+  width: 380px;
+  height: 380px;
+  pointer-events: none;
+  opacity: 0.22;
+  animation: orbitSpin 36s linear infinite;
+}
+.hero-orbit-2 {
+  position: absolute;
+  left: -90px;
+  bottom: -110px;
+  width: 280px;
+  height: 280px;
+  pointer-events: none;
+  opacity: 0.14;
+  animation: orbitSpin 28s linear infinite reverse;
+}
+.live-ticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.95);
+  backdrop-filter: blur(8px);
+}
+.live-ticker span.tk-text {
+  animation: tickerSlide 0.35s ease;
+}
+.quick-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.quick-jump button {
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12.8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+.quick-jump button:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+.hero-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.hero-copy { max-width: 720px; }
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin-bottom: 10px;
+  backdrop-filter: blur(8px);
+}
+header#mainHeader h1 {
+  margin: 4px 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.2vw, 2.55rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+header#mainHeader .sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.86);
+  max-width: 620px;
+}
+.hero-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.hero-stat-pill {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 14px;
+  padding: 10px 14px;
+  min-width: 112px;
+  backdrop-filter: blur(8px);
+}
+.hero-stat-pill strong {
+  display: block;
+  font-size: 1.25rem;
+  line-height: 1.1;
+}
+.hero-stat-pill span {
+  font-size: 11.5px;
+  opacity: 0.85;
+}
+
+header#mainHeader.compact {
+  padding: 18px 28px 22px;
+}
+header#mainHeader.compact .hero-inner { max-width: none; }
+header#mainHeader.compact h1 { font-size: 1.4rem; margin: 0; }
+header#mainHeader.compact .sub,
+header#mainHeader.compact .hero-kicker,
+header#mainHeader.compact .hero-stats,
+header#mainHeader.compact .live-ticker { display: none; }
+
+/* Shared Cards & Controls */
+.box {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  position: relative;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.box::after, .tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(99,102,241,0.08), transparent 60%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.box:hover::after, .tile:hover::after { opacity: 1; }
+.tile { position: relative; overflow: hidden; }
+.tile .tile-arrow {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  transition: transform 0.2s ease;
+}
+.tile:hover .tile-arrow { transform: translateX(4px); }
+
+button, .apply {
+  font-family: inherit;
+  padding: 10px 16px;
+  font-size: 13.5px;
+  font-weight: 700;
+  border: 1.5px solid var(--primary);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--primary);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.16s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+button:hover, .apply:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px var(--primary-glow);
+}
+button:active { transform: translateY(0); }
+.main, .on, .apply {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.main:hover, .apply:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+.btn-soft {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
+}
+.btn-soft:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: none;
+}
+.btn-emerald {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #fff;
+}
+.btn-emerald:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 6px 16px rgba(5,150,105,0.28);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 14px;
+  align-items: center;
+}
+.grow { margin-left: auto; }
+
+input[type=number], input[type=search], input[type=text], select, textarea {
+  width: 100%;
+  padding: 11px 14px;
+  font: inherit;
+  font-size: 14.5px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+.row select { width: auto; }
+
+/* Containers */
+#hub {
+  max-width: 1180px;
+  margin: -46px auto 0;
+  padding: 0 18px 48px;
+  position: relative;
+  z-index: 2;
+}
+
+#formWrap {
+  max-width: 780px;
+  margin: -46px auto 0;
+  padding: 0 18px 48px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Home Dashboard Layout */
+.home-hero-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.stage-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.stage-card {
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 12px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font-weight: 600;
+}
+.stage-card .st-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.stage-card.on .st-ico {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.stage-card .st-sub { font-size: 11.5px; color: var(--text-muted); font-weight: 500; }
+.stage-card.on {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: 0 4px 14px var(--primary-glow);
+}
+.stage-card.on .st-sub { color: var(--primary); opacity: 0.85; }
+
+.plan-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.plan-step {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 13px;
+  padding: 11px 13px;
+  justify-content: flex-start;
+  text-align: left;
+  font-weight: 600;
+}
+.plan-step:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+  box-shadow: none;
+}
+.plan-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* Daily Focus & To-do Widget */
+.focus-box {
+  background: linear-gradient(160deg, var(--surface) 0%, var(--surface-2) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.timer-face {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px 15px;
+  margin: 10px 0 12px;
+}
+.timer-ring-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.timer-ring {
+  width: 56px;
+  height: 56px;
+  position: relative;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.timer-ring svg {
+  transform: rotate(-90deg);
+  width: 56px;
+  height: 56px;
+}
+.timer-ring circle.bg {
+  fill: none;
+  stroke: var(--surface-2);
+  stroke-width: 5;
+}
+.timer-ring circle.fg {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.8s linear, stroke 0.3s ease;
+}
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--emerald);
+  display: inline-block;
+  animation: pulseDot 1.8s infinite;
+}
+.timer-clock {
+  font-size: 1.95rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--primary);
+  line-height: 1;
+}
+
+/* Informative Student Insights & Document Vault */
+.insights-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.insight-pill {
+  background: var(--primary-soft);
+  border: 1px solid rgba(67,56,202,0.18);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-top: 10px;
+  animation: popIn 0.28s ease;
+}
+.vault-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+.vault-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  user-select: none;
+}
+.vault-chip.ready {
+  background: var(--emerald-soft);
+  border-color: rgba(5,150,105,0.35);
+  color: var(--emerald-text);
+}
+.vault-chip input { display: none; }
+@media (max-width: 1024px) {
+  .insights-grid { grid-template-columns: 1fr; }
+}
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 10px;
+  max-height: 185px;
+  overflow-y: auto;
+}
+.todo-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 13.5px;
+}
+.todo-row label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  cursor: pointer;
+}
+.todo-row input:checked + span {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+.todo-del {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 2px 6px;
+  font-size: 13px;
+}
+.todo-del:hover { color: var(--rose); box-shadow: none; transform: none; }
+
+/* Hub Cards Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: 16px;
+}
+.grid .box {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+}
+.grid .box:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--border-strong);
+}
+.grid .box h3 { margin: 8px 0 5px; font-size: 1.08rem; line-height: 1.3; }
+.grid .box p { margin: 4px 0; font-size: 13.8px; }
+.grid .row { margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--border); }
+
+.tile {
+  text-align: left;
+  border: 1.5px solid var(--border) !important;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  flex-direction: column;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  font-weight: 500 !important;
+  padding: 18px !important;
+  border-radius: 18px !important;
+  box-shadow: var(--shadow-sm);
+  gap: 8px;
+}
+.tile:hover {
+  border-color: var(--primary) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+.tile-head {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.tile-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--tile-bg, var(--primary-soft));
+  color: var(--tile-fg, var(--primary));
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease;
+}
+.tile:hover .tile-ico {
+  transform: scale(1.08) rotate(-3deg);
+}
+.tile-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+.tile strong { font-size: 1.05rem; color: var(--text); }
+.tile span.desc { font-size: 13px; color: var(--text-muted); line-height: 1.45; }
+
+/* Scholarship Stepper & Form */
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.step-dot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.step-dot.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.step-dot.done {
+  background: var(--emerald-soft);
+  border-color: rgba(5,150,105,0.3);
+  color: var(--emerald-text);
+}
+.step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: currentColor;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+.step-dot .step-num span { color: var(--surface); }
+
+.top-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.live-pill {
+  background: var(--emerald-soft);
+  color: var(--emerald-text);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(5,150,105,0.3);
+  transition: transform 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.live-pill.pulse { transform: scale(1.06); }
+
+.bar {
+  height: 8px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--emerald), #34d399);
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  overflow: hidden;
+}
+.bar i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  animation: barSheen 2.4s ease-in-out infinite;
+}
+
+.step-anim { animation: fadeSlide 0.24s ease; }
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.q { margin: 20px 0; }
+.q b { display: block; margin-bottom: 9px; font-size: 15px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips label { position: relative; }
+.chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.8px;
+  background: var(--surface);
+  transition: all 0.15s ease;
+  user-select: none;
+}
+.chips span:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.chips input:checked + span {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 14px var(--primary-glow);
+}
+.chips input:focus-visible + span { outline: 3px solid var(--amber); }
+
+.preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
+.preset {
+  padding: 6px 13px;
+  font-size: 12.5px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 700;
+}
+.preset.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.range-wrap { display: flex; align-items: center; gap: 12px; }
+input[type=range] { flex: 1; accent-color: var(--primary); cursor: pointer; height: 6px; }
+.range-wrap input[type=number] { width: 100px; text-align: center; font-weight: 800; }
+.hint { font-size: 12.5px; color: var(--text-muted); margin-top: 5px; }
+#error { color: var(--rose); font-weight: 700; font-size: 14px; min-height: 20px; }
+
+/* FULL-SCREEN RESULTS WORKSPACE */
+#result { width: 100%; max-width: 1440px; margin: 0 auto; padding: 20px 26px 52px; }
+.top-summary {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 18px;
+  align-items: stretch;
+  margin-bottom: 18px;
+}
+.score {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(165deg, var(--surface) 0%, var(--primary-soft) 100%);
+  margin-bottom: 0;
+}
+.score strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 3.3rem;
+  color: var(--emerald);
+  line-height: 1;
+}
+.profile-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 10px;
+}
+.profile-chip {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.controls-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-bottom: 0;
+}
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.filter-bar input { flex: 1; min-width: 220px; }
+.pill-btn {
+  padding: 7px 13px;
+  font-size: 12.8px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+.pill-btn.on {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(340px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+#cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 16px;
+}
+.card {
+  border-left: 5px solid var(--emerald);
+  animation: up 0.28s ease;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card.no { border-left-color: var(--amber); }
+@keyframes up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.card h3 { margin: 8px 0 4px; font-size: 1.08rem; }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  margin: 0 4px 4px 0;
+}
+.tag.ok { background: var(--emerald-soft); color: var(--emerald-text); }
+.tag.warn { background: var(--amber-soft); color: var(--amber-text); }
+
+.save-btn {
+  padding: 5px 11px;
+  font-size: 12.2px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  color: var(--text-muted);
+  background: var(--surface-2);
+  flex-shrink: 0;
+}
+.save-btn.saved {
+  background: var(--amber-soft);
+  border-color: var(--amber);
+  color: var(--amber-text);
+}
+.benefit {
+  color: var(--emerald);
+  font-weight: 800;
+  font-size: 14.2px;
+  margin: 4px 0 6px;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.benefit .ico { margin-top: 3px; }
+.miss {
+  background: var(--amber-soft);
+  color: var(--amber-text);
+  border: 1px solid rgba(217, 119, 6, 0.25);
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 13px;
+  margin-top: 8px;
+}
+details {
+  margin-top: 10px;
+  background: var(--surface-2);
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 13.2px;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.doc-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  cursor: pointer;
+  font-size: 13.5px;
+}
+.doc-item input:checked + span {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+ul { padding-left: 18px; margin: 4px 0; }
+
+/* Official Source Dock */
+.source-dock {
+  position: sticky;
+  top: 70px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+}
+.source-dock h2 { margin: 0 0 6px; font-size: 1.12rem; color: var(--text); }
+.source-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px;
+  margin-top: 12px;
+}
+.source-url {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  border-radius: 10px;
+  word-break: break-all;
+  color: var(--text-muted);
+  margin: 8px 0;
+}
+.iframe-box {
+  margin-top: 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.iframe-box iframe { width: 100%; height: 260px; border: 0; display: block; background: #fff; }
+.iframe-note { font-size: 12px; color: var(--text-muted); padding: 8px 10px; background: var(--surface-2); border-top: 1px solid var(--border); }
+
+/* Learn -> Earn Roadmap */
+.roadmap-steps {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 4px;
+}
+.rm-step {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 13.2px;
+  cursor: pointer;
+}
+.rm-step.checked {
+  background: var(--emerald-soft);
+  border-color: rgba(5,150,105,0.3);
+}
+
+/* Resume Builder */
+.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.two label { display: block; font-weight: 700; font-size: 13px; margin-bottom: 11px; }
+.two label span { display: block; margin-bottom: 5px; }
+#paper {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #d6d3d1;
+  padding: 28px;
+  font-family: Georgia, "Times New Roman", serif;
+}
+#paper.modern { font-family: var(--font-sans); }
+#paper h2 { margin: 0 0 4px; font-size: 1.55rem; color: var(--paper-accent, #1e1b6e); }
+#paper .paper-sub { color: #475569; font-size: 13.5px; margin-bottom: 10px; }
+#paper h4 {
+  margin: 15px 0 5px;
+  padding-bottom: 3px;
+  border-bottom: 2px solid var(--paper-accent, #1e1b6e);
+  color: var(--paper-accent, #1e1b6e);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+#paper div.sec-body { white-space: pre-line; overflow-wrap: anywhere; font-size: 13.8px; line-height: 1.55; }
+
+/* Tracker Summary */
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.pipe-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.pipe-card strong { display: block; font-size: 1.6rem; line-height: 1.1; color: var(--primary); }
+
+/* Scam Shield */
+.verdict-box {
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  background: var(--emerald-soft);
+  color: var(--emerald-text);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.verdict-box.warn {
+  background: var(--amber-soft);
+  color: var(--amber-text);
+  border-color: rgba(217,119,6,0.3);
+}
+.verdict-box.danger {
+  background: var(--rose-soft);
+  color: var(--rose);
+  border-color: rgba(225,29,72,0.35);
+}
+
+/* Quick Search Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 16, 32, 0.58);
+  backdrop-filter: blur(6px);
+  z-index: 80;
+  display: grid;
+  place-items: start center;
+  padding: 72px 16px 20px;
+}
+.modal-card {
+  width: min(640px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-lg);
+  padding: 16px;
+  max-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.search-hits { overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.hit-item {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 13px;
+}
+.hit-item:hover { border-color: var(--primary); background: var(--primary-soft); box-shadow: none; }
+
+/* Toast */
+#toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: #13172b;
+  color: #fff;
+  padding: 11px 18px;
+  border-radius: 13px;
+  font-size: 13.5px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: all 0.25s;
+  z-index: 99;
+  box-shadow: var(--shadow-lg);
+}
+#toast.show { opacity: 1; transform: translateY(0); }
+
+footer {
+  text-align: center;
+  font-size: 12.8px;
+  color: var(--text-muted);
+  padding: 12px 18px 34px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .home-hero-grid, .top-summary, .workspace { grid-template-columns: 1fr; }
+  .source-dock { position: static; }
+}
+@media (max-width: 680px) {
+  .topbar { padding: 9px 12px; }
+  .brand-mini span { display: none; }
+  .stage-cards, .stepper { grid-template-columns: 1fr; }
+  #result { padding: 14px 12px 36px; }
+  #cards { grid-template-columns: 1fr; }
+  header#mainHeader { padding: 26px 16px 64px; }
+}
+
+@media print {
+  .topbar, .row, #tabs, .filter-bar, .save-btn, .apply, .source-dock, #toast, footer { display: none !important; }
+  header#mainHeader { display: none !important; }
+  #result { padding: 0; }
+  #cards { grid-template-columns: 1fr 1fr; }
+  body.resume #resumeForm, body.resume #hubTop { display: none !important; }
+  body.resume #hub { margin: 0; padding: 0; max-width: none; }
+  body.resume #paper { box-shadow: none; border: 0; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand-mini" id="brandHome" title="Go to Home">
+    <div class="brand-badge" id="brandLogo">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+      </svg>
+    </div>
+    <span>MyScholarship</span>
+  </div>
+  <nav id="nav" aria-label="Sections"></nav>
+  <div class="topbar-tools">
+    <button type="button" class="icon-btn" id="openCmd" title="Quick Search Everything (/)">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    </button>
+    <button type="button" class="icon-btn" id="themeBtn" title="Toggle Dark / Light Theme"></button>
+  </div>
+</div>
+
+<header id="mainHeader">
+  <svg class="hero-orbit" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <circle cx="100" cy="100" r="88" stroke="white" stroke-width="1" stroke-dasharray="6 8"/>
+    <circle cx="100" cy="100" r="62" stroke="white" stroke-width="1" stroke-dasharray="3 6"/>
+    <circle cx="100" cy="12" r="4" fill="white"/>
+    <circle cx="162" cy="100" r="3" fill="#34d399"/>
+  </svg>
+  <svg class="hero-orbit-2" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <circle cx="100" cy="100" r="80" stroke="white" stroke-width="1" stroke-dasharray="4 10"/>
+    <circle cx="20" cy="100" r="3.5" fill="#6ee7b7"/>
+  </svg>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="hero-kicker" id="kicker"></div>
+      <h1 id="title">From Class 12 to your first job</h1>
+      <div class="sub" id="subtitle">Learn · Earn · Get hired, in one place · Pune, MP &amp; Maharashtra focus</div>
+      <div class="live-ticker" id="liveTicker"><span class="live-dot"></span><span class="tk-text" id="tickerText">16 MP, Maharashtra &amp; Central Scholarships indexed</span></div>
+    </div>
+    <div class="hero-stats" id="heroStats"></div>
+    <div id="headerActions" class="hide">
+      <button type="button" id="topEdit" style="background:#fff;color:#1e1b6e;border-color:#fff;">Change Inputs</button>
+    </div>
+  </div>
+</header>
+
+<main id="hub" class="hide"></main>
+
+<div id="scholar">
+  <!-- STAGE 1: INPUT WIZARD -->
+  <div id="formWrap">
+    <form class="box" id="form" novalidate>
+      <div class="stepper" id="stepper"></div>
+      <div class="top-meta">
+        <span class="small" id="stepName" style="font-weight:700;"></span>
+        <span class="live-pill tabular" id="liveCount">16 schemes available</span>
+      </div>
+      <div class="bar"><i id="progress"></i></div>
+      <div id="questions"></div>
+      <p id="error" role="alert"></p>
+      <div class="row">
+        <button type="button" class="btn-soft" id="back">← Back</button>
+        <button type="button" class="btn-soft" id="demo">Try Demo Profile</button>
+        <button type="submit" class="main grow" id="next">Open Full-Screen Results →</button>
+      </div>
+      <p class="small" id="privacyNote" style="margin-bottom:0;margin-top:12px;display:flex;align-items:center;gap:6px;"></p>
+    </form>
+  </div>
+
+  <!-- STAGE 2: FULL-SCREEN RESULTS + OFFICIAL SOURCE INSPECTOR -->
+  <section id="result" class="hide">
+    <div class="top-summary">
+      <div class="box score" id="score" aria-live="polite"></div>
+      <div class="box controls-panel">
+        <div>
+          <div class="row" id="tabs" style="margin-top:0;"></div>
+          <div class="filter-bar">
+            <div class="search-wrap">
+              <span class="search-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+              <input type="search" id="searchBox" placeholder="Search scheme name, benefit, or keyword...">
+            </div>
+            <div id="stateFilters" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+          </div>
+        </div>
+        <div class="row">
+          <button type="button" class="btn-soft" id="edit">Edit answers</button>
+          <button type="button" class="btn-soft" id="restart">Reset all</button>
+          <button type="button" class="btn-soft" id="print">Print</button>
+          <button type="button" id="lang">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <div id="cards"></div>
+      <aside class="source-dock" id="sourceDock">
+        <h2 id="sourceDockTitle" style="display:flex;align-items:center;gap:8px;">Official Source &amp; Portal Hub</h2>
+        <div class="small">Click <b>Inspect Source</b> on any scholarship card to verify rules, copy the official URL, or launch the portal.</div>
+        <div id="activeSource"></div>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<!-- Quick Search Command Modal -->
+<div class="modal-backdrop hide" id="cmdModal" role="dialog" aria-modal="true" aria-label="Search everything">
+  <div class="modal-card">
+    <div style="display:flex;gap:8px;align-items:center;">
+      <input type="search" id="cmdInput" placeholder="Search scholarships, internships, Pune schemes, skills, jobs...">
+      <button type="button" class="btn-soft" id="closeCmd">Esc</button>
+    </div>
+    <div class="search-hits" id="cmdHits"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<footer>
+  Student project, not a government website. Details were checked on 28–29 November 2026 from official portals, announcements and listing sites.<br>
+  Openings, rules and amounts can change. Always confirm on the official website. Never pay money to get a job or internship.
+</footer>
+
+<script>
+// ---------- STORAGE & UTILITIES ----------
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
+const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+let toastTimer;
+function toast(msg) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+}
+
+// ---------- DYNAMIC VECTOR ICONS & LOGOS ----------
+const ICONS = {
+  home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',
+  scholar: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+  intern: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>',
+  pune: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  free: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  learn: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+  job: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+  resume: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/>',
+  track: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+  safe: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-15.07 7.07 1.41-1.41m11.32-11.32 1.41-1.41"/>',
+  sparkles: '<path d="m12 3-1.91 5.81a2 2 0 0 1-1.28 1.28L3 12l5.81 1.91a2 2 0 0 1 1.28 1.28L12 21l1.91-5.81a2 2 0 0 1 1.28-1.28L21 12l-5.81-1.91a2 2 0 0 1-1.28-1.28Z"/>',
+  edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  reset: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  print: '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+  globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+  lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  play: '<polygon points="6 3 20 12 6 21 6 3"/>',
+  check: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>',
+  warn: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>',
+  alert: '<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  close: '<path d="M18 6 6 18M6 6l12 12"/>',
+  copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+  starFill: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="currentColor"/>',
+  wallet: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+  target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  sprout: '<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',
+  book: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
+  code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+  palette: '<circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>',
+  pen: '<path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/>',
+  chart: '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>',
+  megaphone: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>'
+};
+function ico(name, size = 16) {
+  return `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.sparkles}</svg>`;
+}
+
+const PAGE_ACCENT = {
+  scholar: ["rgba(67,56,202,0.12)", "#4338ca"],
+  intern: ["rgba(14,116,144,0.12)", "#0e7490"],
+  pune: ["rgba(15,118,110,0.12)", "#0f766e"],
+  free: ["rgba(217,119,6,0.13)", "#b45309"],
+  learn: ["rgba(5,150,105,0.12)", "#059669"],
+  job: ["rgba(124,58,237,0.12)", "#7c3aed"],
+  resume: ["rgba(37,99,235,0.12)", "#2563eb"],
+  track: ["rgba(217,119,6,0.13)", "#d97706"],
+  safe: ["rgba(225,29,72,0.12)", "#e11d48"]
+};
+
+// Theme persistence
+let theme = load("hubTheme", "light");
+function applyTheme(t) {
+  theme = t;
+  document.documentElement.setAttribute("data-theme", t);
+  $("themeBtn").innerHTML = ico(t === "dark" ? "sun" : "moon", 17);
+  keep("hubTheme", t);
+}
+applyTheme(theme);
+$("themeBtn").onclick = () => {
+  applyTheme(theme === "dark" ? "light" : "dark");
+  toast(theme === "dark" ? "Midnight Focus mode on" : "Warm Ivory mode on");
+};
+
+// Hydrate static controls with crisp vector icons
+$("topEdit").innerHTML = `${ico("edit", 15)} Change Inputs`;
+$("demo").innerHTML = `${ico("play", 15)} Try Demo Profile`;
+$("privacyNote").innerHTML = `${ico("lock", 14)} Private: Your answers never leave your browser.`;
+$("edit").innerHTML = `${ico("edit", 15)} Edit answers`;
+$("restart").innerHTML = `${ico("reset", 15)} Reset all`;
+$("print").innerHTML = `${ico("print", 15)} Print`;
+$("sourceDockTitle").innerHTML = `${ico("globe", 18)} Official Source &amp; Portal Hub`;
+
+// ---------- SCHOLARSHIP QUESTIONS ----------
+const steps = [
+  { title:"About your study", q:[
+    ["level","Which course level are you studying?",["UG","PG"]],
+    ["state","Your home state (domicile)?",["Madhya Pradesh","Maharashtra","Other"]],
+    ["course","Course type?",["General","Technical / Professional"]] ]},
+  { title:"About you", q:[
+    ["cat","Your social category?",["General","OBC","SC","ST"]],
+    ["gender","Gender?",["Female","Male","Other"]],
+    ["income","Annual family income (₹)"],
+    ["marks","Class 12 marks (%)"] ]},
+  { title:"A few more details", q:[
+    ["college","College type?",["Government","Government-aided","Private"]],
+    ["area","Where is your permanent home?",["Village","City"]],
+    ["board","Class 12 board?",["MP Board","CBSE / ICSE","Other"],"mp"],
+    ["bpl","Below Poverty Line (BPL) family?",["Yes","No"],"mp"],
+    ["sambal","Parent registered as unorganised worker (Sambal)?",["Yes","No"],"mp"] ]}
+];
+
+// ---------- SCHOLARSHIPS DATA ----------
+const MH = "https://mahadbt.maharashtra.gov.in/SchemeData/SchemeData?str=E9DDFA703C38E51A";
+const MHA = "https://mahadbt.maharashtra.gov.in";
+const MPS = "http://scholarshipportal.mp.nic.in/";
+const MPH = "https://hescholarship.mp.gov.in/";
+const NSP = "https://scholarships.gov.in";
+const both = ["UG","PG"], ug = ["UG"];
+const caste = ["Caste certificate","Income certificate","Domicile certificate","Marksheet"];
+const girl = [s=>s.gender==="Female", "For girl students"];
+const tech = [s=>s.course!=="General", "Technical or professional course"];
+const upto = (n,t) => [s=>Number(s.income)<=n, "Family income up to ₹"+t];
+const cat = c => [s=>s.cat===c, c+" category"];
+const marks = n => [s=>Number(s.marks)>=n, "Class 12 marks at least "+n+"%"];
+const notPrivate = [s=>s.college!=="Private", "Government or aided college"];
+const feeIncome = [s=>s.college==="Government"||Number(s.income)<=600000, "Private/aided college: income up to ₹6 lakh"];
+
+function S(state,name,levels,benefit,en,hi,rules,confirm,docs,source,apply) {
+  return { state,name,levels,benefit,en,hi,rules,confirm,docs,source,apply };
+}
+const MP = "Madhya Pradesh", M = "Maharashtra", IN = "National";
+const schemes = [
+ S(MP,"Mukhyamantri Medhavi Vidyarthi Yojana (MMVY)",ug,"Tuition fee support; private engineering up to ₹1.5 lakh or actual fee",
+  "For meritorious MP students.","मध्य प्रदेश के मेधावी विद्यार्थियों के लिए फीस सहायता।",
+  [upto(600000,"6 lakh"),[s=>(s.board==="MP Board"&&Number(s.marks)>=70)||(s.board==="CBSE / ICSE"&&Number(s.marks)>=85),"70% in MP Board or 85% in CBSE/ICSE"]],
+  "Your course and college are covered. Older official pages show different cut-offs.",
+  ["Class 12 marksheet","Domicile certificate","Income certificate","Admission proof"],
+  "https://scholarshipportal.mp.nic.in/MedhaviChhatra/Medhavi_New/About.aspx",MPS),
+ S(MP,"Mukhyamantri Jan Kalyan (Shiksha Protsahan) Yojana",both,"Full waiver of academic fees (not caution money or mess fee)",
+  "For children of registered unorganised workers.","पंजीकृत असंगठित श्रमिकों के बच्चों के लिए फीस छूट।",
+  [[s=>s.sambal==="Yes","Parent registered as unorganised worker"],notPrivate],
+  "Parent's registration is verified and your course is covered.",
+  ["Parent's registration card","Samagra ID","Admission proof"],
+  "http://highereducation.mp.gov.in/?page=zm37jeJqrlEi1vT2PvX/9Q%3D%3D&leftid=q06iroh787DN/4t8EyP82w%3D%3D",MPS),
+ S(MP,"Gaon Ki Beti Yojana",ug,"₹500 a month for 10 months",
+  "For village girls with first division in Class 12.","12वीं प्रथम श्रेणी में पास गांव की बेटियों के लिए।",
+  [girl,[s=>s.area==="Village","Village resident"],marks(60)],
+  "You studied from a village school and have the Gaon Ki Beti certificate.",
+  ["Gaon Ki Beti certificate","Class 12 marksheet","Samagra ID"],
+  "https://cmhelpline.mp.gov.in/KnowYourEntitleDetail.aspx?status=ByVibhag&=&pointvalue=2&=&Schemeid=48",MPS),
+ S(MP,"Pratibha Kiran Yojana",ug,"₹5,000 a year; ₹7,500 for medical or technical courses",
+  "For city girls from BPL families.","शहर के बीपीएल परिवार की छात्राओं के लिए।",
+  [girl,[s=>s.area==="City","City resident"],[s=>s.bpl==="Yes","BPL family"],marks(60)],
+  "Class 12 from a city school and Pratibha Kiran certificate.",
+  ["Pratibha Kiran certificate","Class 12 marksheet","Samagra ID","Photo"],
+  "https://scholarshipportal.mp.nic.in/Public/OtherSchemes/PK.aspx",MPS),
+ S(MP,"Vikramaditya Yojana",ug,"Fee exemption up to ₹2,500 a year",
+  "For poor General category graduation students.","सामान्य वर्ग के निर्धन विद्यार्थियों को शुल्क में छूट।",
+  [cat("General"),marks(60),upto(54000,"54,000"),notPrivate],"This year's income limit.",
+  ["Class 12 marksheet","Income certificate","Domicile certificate"],
+  "https://highereducation.mp.gov.in/?leftid=ZnGWU+xYVl5+NBOUmwU4dg%3D%3D&page=Po3MjBUvBRSwaSYIzDaakw%3D%3D",MPS),
+ S(MP,"Post Matric Scholarship for SC Students",both,"Fee reimbursement + ₹570 (hostel) or ₹300 (day scholar) a month",
+  "For Scheduled Caste college students.","अनुसूचित जाति के विद्यार्थियों के लिए।",
+  [cat("SC"),feeIncome],"Private college: full fee up to ₹2.5 lakh income, half from ₹2.5–6 lakh. Current rates.",caste,
+  "http://highereducation.mp.gov.in/?page=RdZcR/YL1Md3wesIflshHQ%3D%3D&leftid=ZnGWU+xYVl5+NBOUmwU4dg%3D%3D",MPH),
+ S(MP,"Post Matric Scholarship for ST Students",both,"Scholarship with monthly allowance by course group",
+  "For Scheduled Tribe college students.","अनुसूचित जनजाति के विद्यार्थियों के लिए।",
+  [cat("ST"),feeIncome],"Monthly rate for your course and college.",caste,
+  "https://www.tribal.mp.gov.in/cms/?page=eiz9f8VDuBn1TSUg6f9GLg%3D%3D&leftid=I7ifJxcwYjN2DmYWvPddIA%3D%3D","https://www.tribal.mp.gov.in/mptaas"),
+ S(MP,"Post Matric Scholarship for OBC Students",both,"Amount depends on income, college and course",
+  "For OBC college students.","अन्य पिछड़ा वर्ग के विद्यार्थियों के लिए।",
+  [cat("OBC"),upto(300000,"3 lakh")],"Fee limit for your course.",caste,
+  "https://hescholarship.mp.gov.in/Public/OtherSchemes/GB.aspx?ID=MTM%3D",MPH),
+ S(M,"Rajarshi Shahu Maharaj Fee Scholarship (EBC/EWS)",both,"Tuition and exam fees: 100% for girls, 50% for boys",
+  "For technical and professional course students.","तकनीकी और व्यावसायिक कोर्स की फीस में मदद।",
+  [tech,upto(800000,"8 lakh")],"CAP admission, no other scholarship, category and attendance rules.",
+  ["Marksheets","Domicile certificate","Income certificate","CAP document"],
+  MH+"7F4D327BDEB7125DE0BA4AE1C51180C272281017EBEF6F7C",MHA),
+ S(M,"Post-Matric Scholarship (SC), Maharashtra",both,"Tuition fee, exam fee and maintenance allowance",
+  "For SC and Neo-Buddhist students.","अनुसूचित जाति और नवबौद्ध विद्यार्थियों के लिए।",
+  [cat("SC"),upto(250000,"2.5 lakh")],"Allowance for your course group.",caste,
+  MH+"CE99921E698B1EE85995B38445F14746E1B0DD7E66FFF88B",MHA),
+ S(M,"Tuition & Exam Fee Freeship (SC), Maharashtra",both,"Tuition fee and exam fee",
+  "For SC and Neo-Buddhist students with higher income.","अधिक आय वाले अनुसूचित जाति के विद्यार्थियों के लिए।",
+  [cat("SC"),[s=>Number(s.income)>250000,"Family income above ₹2.5 lakh"]],"Your course and college are covered.",caste,
+  MH+"E0CB048159E784170A4F3BD768B3A64E4772B0EF7B9990B2",MHA),
+ S(M,"Post-Matric Scholarship to OBC Students, Maharashtra",both,"Maintenance allowance (Group A: ₹425 hostel / ₹190 day scholar a month)",
+  "For OBC students after Class 10.","ओबीसी विद्यार्थियों के लिए।",
+  [cat("OBC"),upto(250000,"2.5 lakh")],"An older official page says ₹1.5 lakh income limit. Check your course group.",caste,
+  MH+"B02E984835E89FEFDB316E301CE6A991F41C5D42B01A7D7E",MHA),
+ S(M,"Post-Matric Scholarship for OBC Girls in Professional Courses",both,"100% benefit: tuition fee, exam fee and maintenance allowance",
+  "For OBC girls in professional courses.","व्यावसायिक कोर्स की ओबीसी छात्राओं के लिए।",
+  [cat("OBC"),girl,tech,upto(250000,"2.5 lakh")],"Your course, college and attendance rules.",caste,
+  MH+"20E2AADEC5FCAFCAA9EF15C9E7BE6DA49EFF8397D1CB5063",MHA),
+ S(M,"Dr. Panjabrao Deshmukh Hostel Allowance (Technical Education)",both,"Hostel maintenance allowance",
+  "Hostel help for professional course students.","व्यावसायिक कोर्स के विद्यार्थियों के लिए छात्रावास भत्ता।",
+  [tech,upto(600000,"6 lakh")],"Hosteller, CAP admission, not private/deemed university. Labour and farmer family limits differ.",
+  ["Domicile certificate","Income certificate","Hostel proof","CAP document"],
+  MH+"EB31D461DD8183B67F07C60D4AAAA2026FB7F4DCFD673D35",MHA),
+ S(IN,"PM-USP Central Sector Scholarship (CSSS)",ug,"₹12,000 a year at degree level",
+  "For students with high Class 12 results.","12वीं में अच्छे परिणाम वाले छात्रों के लिए।",
+  [upto(450000,"4.5 lakh")],"Above 80th percentile of your board. Last date 30 November 2026. From listing sites.",
+  ["Class 12 marksheet","Income certificate","Bonafide certificate"],NSP+"/All-Scholarships",NSP),
+ S(IN,"AICTE Pragati Scholarship for Girls",ug,"Up to ₹50,000 a year",
+  "For girls in technical degree courses.","तकनीकी डिग्री पढ़ने वाली छात्राओं के लिए।",
+  [girl,tech,upto(800000,"8 lakh")],"AICTE institute, first year or lateral entry. Last date 30 November 2026. From listing sites.",
+  ["Marksheet","Income certificate","Admission proof"],NSP+"/All-Scholarships",NSP)
+];
+
+// ---------- SCHOLARSHIP STATE ----------
+let step = 0, answers = load("hubSchAnswers", {}), tab = "match", hindi = false;
+let ticked = load("hubSchTicked", {}), saved = load("hubSch", {}), stateFilter = "ALL", search = "", selectedSourceIdx = 0, tryEmbed = false;
+
+const visible = () => steps[step].q.filter(q => q[3] !== "mp" || answers.state === MP);
+const list = a => "<ul>" + a.map(x => `<li>${esc(x)}</li>`).join("") + "</ul>";
+
+function possibleNow(s) {
+  if (answers.level && !s.levels.includes(answers.level)) return false;
+  if (answers.state && s.state !== IN && s.state !== answers.state) return false;
+  for (const [test] of s.rules) {
+    const fnStr = test.toString();
+    if (fnStr.includes("s.gender") && !answers.gender) continue;
+    if (fnStr.includes("s.course") && !answers.course) continue;
+    if (fnStr.includes("s.cat") && !answers.cat) continue;
+    if (fnStr.includes("s.income") && (answers.income === undefined || answers.income === "")) {
+      if (fnStr.includes("s.college") && answers.college === "Government") { /* pass */ } else continue;
+    }
+    if (fnStr.includes("s.marks") && (answers.marks === undefined || answers.marks === "")) continue;
+    if (fnStr.includes("s.college") && !answers.college) continue;
+    if (fnStr.includes("s.area") && !answers.area) continue;
+    if (fnStr.includes("s.board") && !answers.board) continue;
+    if (fnStr.includes("s.bpl") && !answers.bpl) continue;
+    if (fnStr.includes("s.sambal") && !answers.sambal) continue;
+    if (!test(answers)) return false;
+  }
+  return true;
+}
+
+function updateLiveCounter(animate = false) {
+  const c = schemes.filter(possibleNow).length;
+  const pill = $("liveCount");
+  pill.innerHTML = `${ico("sparkles", 14)} ${c} potential match${c === 1 ? "" : "es"}`;
+  if (animate) {
+    pill.classList.remove("pulse");
+    void pill.offsetWidth;
+    pill.classList.add("pulse");
+  }
+}
+
+function renderStepper() {
+  $("stepper").innerHTML = steps.map((s, idx) => {
+    const cls = idx === step ? "active" : idx < step ? "done" : "";
+    return `<div class="step-dot ${cls}"><div class="step-num"><span>${idx < step ? "✓" : idx+1}</span></div><span>${s.title}</span></div>`;
+  }).join("");
+}
+
+function showStep() {
+  $("mainHeader").classList.remove("compact");
+  $("headerActions").classList.add("hide");
+  renderStepper();
+  const s = steps[step];
+  $("stepName").textContent = `Step ${step+1} of ${steps.length}: ${s.title}`;
+  $("progress").style.width = (step+1) / steps.length * 100 + "%";
+  const qBox = $("questions");
+  qBox.classList.remove("step-anim");
+  void qBox.offsetWidth;
+  qBox.classList.add("step-anim");
+
+  qBox.innerHTML = visible().map(([key,label,options]) => {
+    const val = answers[key] ?? "";
+    if (options) {
+      return `<div class="q"><b>${label}</b><div class="chips">${options.map(o =>
+        `<label><input type="radio" name="${key}" value="${o}" ${val===o?"checked":""}><span>${o}</span></label>`
+      ).join("")}</div></div>`;
+    }
+    if (key === "income") {
+      const presets = [[50000,"₹50k"],[150000,"₹1.5L"],[250000,"₹2.5L"],[500000,"₹5L"],[800000,"₹8L"]];
+      return `<div class="q"><b>${label}</b>
+        <div class="preset-row">${presets.map(([n,t]) => `<button type="button" class="preset ${Number(val)===n?"active":""}" data-income="${n}">${t}</button>`).join("")}</div>
+        <input type="number" name="income" id="incomeInput" min="0" step="1000" value="${esc(val)}" placeholder="Or type exact amount e.g. 200000">
+        <div class="hint" id="incomeHint">${val !== "" ? "Entered: ₹" + Number(val).toLocaleString("en-IN") + " per year" : "Select a quick slab or type exact amount."}</div>
+      </div>`;
+    }
+    if (key === "marks") {
+      return `<div class="q"><b>${label}</b>
+        <div class="range-wrap">
+          <input type="range" id="marksRange" min="35" max="100" step="0.5" value="${esc(val || 75)}">
+          <input type="number" name="marks" id="marksInput" min="0" max="100" step="any" value="${esc(val)}" placeholder="75">
+        </div>
+        <div class="hint">Drag the slider or type exact percentage (0–100).</div>
+      </div>`;
+    }
+  }).join("");
+
+  $("error").textContent = "";
+  $("back").classList.toggle("hide", step === 0);
+  $("next").textContent = step === steps.length-1 ? "Open Full-Screen Results →" : "Next →";
+  updateLiveCounter();
+}
+
+function missing(s) {
+  const m = [];
+  if (!s.levels.includes(answers.level)) m.push("Course level: " + s.levels.join(" or "));
+  if (s.state !== IN && s.state !== answers.state) m.push(s.state + " domicile");
+  s.rules.forEach(([test,text]) => { if (!test(answers)) m.push(text); });
+  return m;
+}
+
+function group(s) {
+  const m = missing(s);
+  if (!m.length) return "match";
+  const place = s.levels.includes(answers.level) && (s.state === IN || s.state === answers.state);
+  return place && m.length <= 2 ? "close" : "other";
+}
+
+function renderSourceDock() {
+  const s = schemes[selectedSourceIdx] || schemes[0];
+  $("activeSource").innerHTML = `
+    <div class="source-card anim-in">
+      <div class="tag">${s.state}</div>
+      <h3 style="margin:6px 0 4px;font-size:1.05rem;">${s.name}</h3>
+      <div class="benefit" style="font-size:13.5px;">${s.benefit}</div>
+      <p class="small" style="margin:6px 0;"><b>Verification note:</b> ${s.confirm}</p>
+      <div class="small" style="font-weight:700;margin-top:8px;">Official Guidelines Source URL:</div>
+      <div class="source-url">${s.source}</div>
+      <div class="insight-pill" style="margin-top:10px;font-size:12.5px;">
+        <b>Before applying:</b> Ensure your bank account is Aadhaar-seeded (NPCI DBT), keep scanned PDFs under portal size limits, and verify the active cycle on the official portal.
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <a class="apply" href="${s.apply}" target="_blank" rel="noopener">Open Apply Portal ↗</a>
+        <a href="${s.source}" target="_blank" rel="noopener" class="pill-btn" style="text-decoration:none;">Open Source Page ↗</a>
+        <button type="button" class="pill-btn" id="copySourceUrl">${ico("copy", 13)} Copy URL</button>
+      </div>
+    </div>
+  `;
+  const cp = $("copySourceUrl");
+  if (cp) cp.onclick = () => {
+    navigator.clipboard?.writeText(s.source).then(() => toast("Official URL copied")).catch(() => toast("Copy unavailable here"));
+  };
+}
+
+function card(s) {
+  const i = schemes.indexOf(s), m = missing(s);
+  const done = s.docs.filter((d,j) => ticked[i+"-"+j]).length;
+  const isSaved = !!saved[i];
+  const isInspected = selectedSourceIdx === i;
+  return `<article class="box card ${m.length?"no":""}" style="${isInspected?"outline:2px solid var(--primary);":""}">
+    <div>
+      <div class="card-head">
+        <div>
+          <span class="tag">${s.state === IN ? IN : ico("starFill", 11) + " " + s.state}</span>
+          <span class="tag">${s.levels.join(" / ")}</span>
+          <span class="tag ${m.length?"warn":"ok"}">${m.length ? ico("alert", 12) + " Missing "+m.length : ico("check", 12) + " Match"}</span>
+        </div>
+        <button type="button" class="save-btn ${isSaved?"saved":""}" data-save="${i}">${ico(isSaved ? "starFill" : "track", 13)} ${isSaved?"Saved":"Save"}</button>
+      </div>
+      <h3>${s.name}</h3>
+      <div class="benefit">${s.benefit}</div>
+      <p style="margin:4px 0 8px;font-size:13.8px;">${hindi ? s.hi : s.en}</p>
+      ${m.length ? `<div class="miss"><b>Missing:</b>${list(m)}</div>` : ""}
+      <details>
+        <summary>${ico("list", 14)}<span>Rules &amp; Documents (<span id="s${i}">${done}</span>/${s.docs.length})</span></summary>
+        <div style="margin-top:8px;">
+          <b>Rules</b>${list([s.levels.join(" or ") + " course", s.state === IN ? "Any state" : s.state + " domicile", ...s.rules.map(r => r[1])])}
+          <p class="small"><b>Confirm:</b> ${s.confirm}</p>
+          <b>Checklist: <span id="n${i}">${done}</span>/${s.docs.length}</b>
+          <div class="bar" style="margin:5px 0 6px;"><i id="b${i}" style="width:${done/s.docs.length*100}%"></i></div>
+          ${s.docs.map((d,j) => `<label class="doc-item"><input type="checkbox" data-s="${i}" data-d="${j}" ${ticked[i+"-"+j]?"checked":""}><span>${d}</span></label>`).join("")}
+        </div>
+      </details>
+    </div>
+    <div class="row">
+      <a class="apply" href="${s.apply}" target="_blank" rel="noopener">Apply ↗</a>
+      <button type="button" class="pill-btn" data-inspect="${i}">${isInspected?"Viewing Source":"Inspect Source"}</button>
+    </div>
+  </article>`;
+}
+
+function showResults() {
+  $("mainHeader").classList.add("compact");
+  $("headerActions").classList.remove("hide");
+
+  const count = g => schemes.filter(s => group(s) === g).length;
+  const savedCount = Object.values(saved).filter(Boolean).length;
+  const n = count("match");
+
+  const hasFullProfile = answers.level && answers.state && answers.cat && answers.income !== undefined && answers.income !== "" && answers.marks !== undefined && answers.marks !== "";
+  $("score").innerHTML = `<strong class="tabular">${hasFullProfile ? n : schemes.length}</strong><b>${hasFullProfile ? `matched scholarship${n===1?"":"s"}` : "total scholarships"}</b>
+    <div class="profile-chips">${hasFullProfile ? `
+      <span class="profile-chip">${esc(answers.level)}</span>
+      <span class="profile-chip">${esc(answers.state)}</span>
+      <span class="profile-chip">${esc(answers.cat)}</span>
+      <span class="profile-chip">${esc(answers.marks)}%</span>
+      <span class="profile-chip">₹${Number(answers.income).toLocaleString("en-IN")}/yr</span>
+    ` : `<span class="profile-chip">Fill profile to check eligibility</span>`}</div>`;
+
+  $("tabs").innerHTML = [
+    ["match",`${ico("check", 14)} Matches (${n})`],
+    ["close",`${ico("alert", 14)} Close (${count("close")})`],
+    ["saved",`${ico("starFill", 13)} Saved (${savedCount})`],
+    ["all",`All (${schemes.length})`]
+  ].map(([k,t]) => `<button type="button" data-tab="${k}" class="${tab===k?"on":""}">${t}</button>`).join("");
+
+  $("stateFilters").innerHTML = [["ALL","All Regions"],[MP,"MP"],[M,"Maharashtra"],[IN,"National"]]
+    .map(([k,t]) => `<button type="button" class="pill-btn ${stateFilter===k?"on":""}" data-sf="${k}">${t}</button>`).join("");
+
+  const q = search.trim().toLowerCase();
+  const order = { match:0, close:1, other:2 };
+  const shown = schemes.filter((s, idx) => {
+    if (tab === "saved" && !saved[idx]) return false;
+    if (tab !== "all" && tab !== "saved" && group(s) !== tab) return false;
+    if (stateFilter !== "ALL" && s.state !== stateFilter) return false;
+    if (q && !(s.name + " " + s.benefit + " " + s.en + " " + s.hi).toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((x,y) => order[group(x)] - order[group(y)]);
+
+  if (shown.length && !shown.includes(schemes[selectedSourceIdx])) {
+    selectedSourceIdx = schemes.indexOf(shown[0]);
+  }
+
+  $("cards").innerHTML = shown.map(card).join("") || '<div class="box" style="grid-column:1/-1;text-align:center;">No scholarships match this filter. Try switching tabs or clearing your search.</div>';
+  renderSourceDock();
+
+  $("formWrap").classList.add("hide");
+  $("result").classList.remove("hide");
+}
+
+function openForm() {
+  step = 0;
+  $("result").classList.add("hide");
+  $("formWrap").classList.remove("hide");
+  showStep();
+  scrollTo({ top:0, behavior:"smooth" });
+}
+
+// ---------- SCHOLARSHIP EVENTS ----------
+$("form").addEventListener("input", e => {
+  const { name, value, id } = e.target;
+  if (id === "marksRange") {
+    answers.marks = value;
+    $("marksInput").value = value;
+  } else if (name) {
+    answers[name] = value;
+    if (name === "marks" && $("marksRange")) $("marksRange").value = value || 0;
+    if (name === "income" && $("incomeHint")) {
+      $("incomeHint").textContent = value !== "" ? "Entered: ₹" + Number(value).toLocaleString("en-IN") + " per year" : "";
+      document.querySelectorAll(".preset").forEach(b => b.classList.toggle("active", Number(b.dataset.income) === Number(value)));
+    }
+  }
+  keep("hubSchAnswers", answers);
+  updateLiveCounter(true);
+});
+
+$("form").addEventListener("click", e => {
+  if (e.target.dataset.income) {
+    const val = e.target.dataset.income;
+    answers.income = val;
+    $("incomeInput").value = val;
+    $("incomeHint").textContent = "Entered: ₹" + Number(val).toLocaleString("en-IN") + " per year";
+    document.querySelectorAll(".preset").forEach(b => b.classList.toggle("active", b.dataset.income === val));
+    keep("hubSchAnswers", answers);
+    updateLiveCounter(true);
+  }
+});
+
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const empty = visible().find(q => (answers[q[0]] ?? "") === "");
+  if (empty) { $("error").innerHTML = `${ico("warn", 15)} Please answer: ` + esc(empty[1]); return; }
+  if (step === 1 && (Number(answers.income) < 0 || Number(answers.marks) < 0 || Number(answers.marks) > 100)) {
+    $("error").innerHTML = `${ico("warn", 15)} Enter a valid income and marks between 0 and 100.`; return;
+  }
+  if (step < steps.length-1) { step++; showStep(); return; }
+  answers.income = Number(answers.income);
+  answers.marks = Number(answers.marks);
+  keep("hubSchAnswers", answers);
+  tab = "match";
+  showResults();
+  scrollTo({ top:0, behavior:"smooth" });
+});
+
+$("back").onclick = () => { step--; showStep(); };
+$("demo").onclick = () => {
+  answers = { level:"UG", state:MP, course:"General", cat:"OBC", gender:"Female", income:200000, marks:78, college:"Government", area:"Village", board:"MP Board", bpl:"No", sambal:"Yes" };
+  keep("hubSchAnswers", answers);
+  tab = "match";
+  toast("Loaded demo profile");
+  showResults();
+  scrollTo({ top:0, behavior:"smooth" });
+};
+$("edit").onclick = openForm;
+$("topEdit").onclick = openForm;
+$("restart").onclick = () => {
+  answers = {}; ticked = {}; saved = {}; stateFilter = "ALL"; search = "";
+  keep("hubSchAnswers", answers);
+  keep("hubSchTicked", ticked);
+  keep("hubSch", saved);
+  $("searchBox").value = "";
+  openForm();
+  toast("Reset complete");
+};
+$("print").onclick = () => print();
+$("lang").onclick = () => { hindi = !hindi; $("lang").textContent = hindi ? "English" : "हिन्दी"; showResults(); };
+$("tabs").onclick = e => { if (e.target.dataset.tab) { tab = e.target.dataset.tab; showResults(); } };
+$("stateFilters").onclick = e => { if (e.target.dataset.sf) { stateFilter = e.target.dataset.sf; showResults(); } };
+$("searchBox").addEventListener("input", e => { search = e.target.value; showResults(); });
+
+$("cards").addEventListener("click", e => {
+  const saveIdx = e.target.dataset.save;
+  if (saveIdx !== undefined) {
+    saved[saveIdx] = !saved[saveIdx];
+    keep("hubSch", saved);
+    toast(saved[saveIdx] ? "Saved scholarship to My Tracker" : "Removed from saved");
+    showResults();
+    return;
+  }
+  const inspIdx = e.target.dataset.inspect;
+  if (inspIdx !== undefined) {
+    selectedSourceIdx = Number(inspIdx);
+    showResults();
+    toast("Loaded official source details");
+  }
+});
+
+$("cards").addEventListener("change", e => {
+  const i = e.target.dataset.s;
+  if (i === undefined) return;
+  ticked[i+"-"+e.target.dataset.d] = e.target.checked;
+  keep("hubSchTicked", ticked);
+  const total = schemes[i].docs.length, done = schemes[i].docs.filter((d,j) => ticked[i+"-"+j]).length;
+  $("n"+i).textContent = done;
+  $("s"+i).textContent = done;
+  $("b"+i).style.width = done/total*100 + "%";
+});
+
+showStep();
+
+// ================= STUDENT HUB (DAILY COMPANION) =================
+const PAGES = [
+ ["home","home","Home","From Class 12 to your first job","Learn · Earn · Get hired, in one place · Pune, MP & Maharashtra focus"],
+ ["scholar","scholar","Scholarships","Find your scholarship in 1 minute","For UG & PG students · Focus on Madhya Pradesh & Maharashtra"],
+ ["intern","intern","Internships","Internships & apprenticeships","Get real work experience, many with a stipend"],
+ ["pune","pune","Pune","Student opportunities in Pune","Earn while you learn, job fairs and local help"],
+ ["free","free","Freelance","Freelancing for students","Turn a skill into paid work, safely"],
+ ["learn","learn","Learn → Earn","Learn a skill, then earn from it","Pick one path and finish one project"],
+ ["job","job","First Job","Get your first full-time job","Private, government and startup routes"],
+ ["resume","resume","Resume","Build your resume","Type, preview and export cleanly as PDF"],
+ ["track","track","My Tracker","My opportunities","Track saved scholarships, applications & notes"],
+ ["safe","safe","Stay Safe","Spot job and internship scams","Check any offer before sharing documents or money"]
+];
+
+const O = (id,page,name,stage,earn,who,how,url,note="") => ({id,page,name,stage,earn,who,how,url,note});
+const ITEMS = [
+ O("pmis","intern","PM Internship Scheme",[3],"₹9,000 a month, 6–9 months","Age 18–25, final-year or graduate, not in a full-time job. Other conditions apply.","Register on the portal, complete your profile, apply to listed internships.","https://pminternship.mca.gov.in","Check that an application round is open."),
+ O("aicte","intern","AICTE National Internship Portal",[2,3],"Paid and unpaid internships","Students; each internship has its own rules.","Register free, upload your resume, filter by city and apply.","https://internship.aicte-india.org","Registration is free."),
+ O("nats","intern","NATS Apprenticeship (Diploma / Degree)",[3],"Monthly stipend while training","Diploma holders and graduates.","Register as a student, finish e-KYC, apply to openings.","https://nats.education.gov.in","Stipend rates were revised in 2026; see the portal."),
+ O("naps","intern","NAPS Apprenticeship (Class 10/12, ITI)",[1,3],"Monthly stipend while training","School pass-outs, ITI and skill trainees.","Create a candidate profile and apply to vacancies.","https://www.apprenticeshipindia.gov.in"),
+ O("nptel","intern","NPTEL Internship",[2],"Internship of 2–12 weeks; check stipend rules","Students who perform well in NPTEL courses.","Finish a course with a strong score, then watch for the internship call.","https://nptel.ac.in/internship"),
+ O("shala","intern","Internshala (private platform)",[2,3],"Stipend depends on the company","College students and freshers.","Make a profile and apply. Read each listing carefully.","https://internshala.com","Private website. Do not pay for a job offer."),
+ O("sppu","pune","SPPU Earn & Learn Scheme",[2],"₹65 per hour (reported April 2026)","Needy regular students of Pune University and affiliated colleges.","Ask your college Student Development office for the form.","https://bsw.unipune.ac.in/Earn.html","The older official page shows ₹55. Confirm with your college."),
+ O("cmy","pune","CM Yuva Karya Prashikshan Yojana",[1,3],"₹6,000 (12th), ₹8,000 (ITI/diploma), ₹10,000 (degree/PG) a month","Maharashtra youth aged 18–35, at least 12th pass, looking for work.","Register on Mahaswayam and check open training posts.","https://cmykpy.mahaswayam.gov.in","Confirm that new openings are available."),
+ O("fair","pune","Pune Job Fairs (Rojgar Melava)",[1,2,3],"Direct interviews with employers","Job seekers; each opening sets its qualification.","Register on Mahaswayam, choose a Pune job fair, carry your documents.","https://rojgar.mahaswayam.gov.in"),
+ O("centre","pune","District Skill & Employment Centre, Pune",[1,2,3],"Free guidance and placement drives","Students and job seekers in Pune district.","Visit 481, Rasta Peth, Pune 411001 or call 020-26133606.","https://rojgar.mahaswayam.gov.in"),
+ O("bharat","pune","MY Bharat",[1,2,3],"Experience and volunteering; usually not a salary","Youth; check age rules.","Register and look for programmes near you.","https://mybharat.gov.in"),
+ O("fiverr","free","Fiverr",[2,3],"You set a price for each service; Fiverr takes 20%","18+. Ages 13–17 only through a parent or guardian's account.","Create one clear service with 2–3 samples.","https://www.fiverr.com"),
+ O("upwork","free","Upwork",[2,3],"Hourly or fixed projects; service fee 0–15%","Adults who can sign a contract.","Build a profile, send short personal proposals.","https://www.upwork.com"),
+ O("flancer","free","Freelancer.com",[2,3],"Project-based pay; platform fees apply","Check the age and identity rules.","Start with small projects and read the fee terms.","https://www.freelancer.com"),
+ O("linkedin","free","LinkedIn: find your first client",[1,2,3],"You agree the price with the client","Follow the platform's age rules.","Post your work weekly and message local businesses politely.","https://www.linkedin.com","Agree work, price and payment date in writing."),
+ O("unstop","free","Unstop competitions & hackathons",[2,3],"Prizes, certificates and hiring challenges","Rules differ for each event.","Pick one event, build something, add it to your resume.","https://unstop.com"),
+ O("gsoc","free","Google Summer of Code",[2,3],"Paid open-source contribution programme","18+, students or open-source beginners.","Start contributing to a project months before applications.","https://summerofcode.withgoogle.com"),
+ O("ncs","job","National Career Service",[1,2,3],"Job listings and career help","Job seekers.","Register, complete your profile and search by city.","https://www.ncs.gov.in"),
+ O("naukri","job","Naukri (private platform)",[3],"Private-sector jobs","Freshers and experienced people.","Filter by fresher jobs and Pune. Keep your profile updated.","https://www.naukri.com"),
+ O("ssc","job","Staff Selection Commission (SSC)",[1,2,3],"Central government jobs","Age and education depend on the exam.","Read the exam notice before you apply.","https://ssc.gov.in"),
+ O("ibps","job","IBPS bank exams",[3],"Public-sector bank jobs","Depends on the post; many need a degree.","Watch the exam calendar and apply on time.","https://www.ibps.in"),
+ O("mpsc","job","MPSC (Maharashtra)",[2,3],"State government jobs","Depends on the exam.","Check advertisements and the syllabus.","https://mpsc.gov.in"),
+ O("upsc","job","UPSC",[2,3],"Civil, defence and other national services","Depends on the exam.","Check the yearly exam calendar.","https://upsc.gov.in"),
+ O("startup","job","Startup India",[2,3],"Start your own work","Students with a business idea.","Test the idea with real users first, then explore support.","https://www.startupindia.gov.in")
+];
+
+const PATHS = [
+ ["code","Web development","HTML, CSS, JavaScript","https://www.freecodecamp.org","A website for a local shop","Simple business websites","Junior web developer"],
+ ["free","Programming","Java or Python and problem solving","https://swayam.gov.in","A small app you can explain","Small scripts, beginner tutoring","Software trainee"],
+ ["palette","Graphic design","Layout, colour, a design tool","https://www.skillindiadigital.gov.in","5 posters for a college event","Posters and social media posts","Design assistant"],
+ ["pen","Writing","Clear English, Hindi or Marathi","https://swayam.gov.in","3 sample articles","Blogs, captions, translation","Content writer"],
+ ["chart","Excel & data","Spreadsheets, charts, basic SQL","https://infyspringboard.onwingspan.com","A monthly expense dashboard","Data cleaning and reports","MIS / data assistant"],
+ ["megaphone","Digital marketing","Social media and basic analytics","https://www.skillindiadigital.gov.in","Grow a club page for 30 days","Page management for small businesses","Marketing executive"]
+];
+
+const STAGES = {
+  1: { label:"Just passed Class 12", ico:"sprout", sub:"Scholarships, skills & early start" },
+  2: { label:"In College (UG / PG)", ico:"book", sub:"Internships, projects & side income" },
+  3: { label:"Final Year / Graduate", ico:"job", sub:"Apprenticeships, placements & exams" }
+};
+const PLANS = {
+ 1:[["scholar","Check scholarships for your course"],["learn","Choose one skill and start a free course"],["pune","See Pune options open after Class 12"],["resume","Make your first resume"]],
+ 2:[["scholar","Apply for scholarships"],["learn","Build 2 projects in one skill"],["intern","Apply for internships"],["free","Try a small freelance job (check age rules)"]],
+ 3:[["resume","Update your resume with projects"],["intern","Apply for internships and apprenticeships"],["job","Apply for jobs and exams"],["pune","Attend a Pune job fair"]]
+};
+const FLAGS = [
+ "They ask for a registration, training or security fee",
+ "They promise high pay for very easy work (likes, ratings, typing)",
+ "They offer a job without any interview",
+ "They use only WhatsApp or Telegram and a free email address",
+ "They ask for OTP, PIN or bank password",
+ "They ask you to pay first or buy a task to get your earnings",
+ "They pressure you to decide today"
+];
+
+const TIPS = [
+  { tag:"DBT & Bank Linking", title:"Check Aadhaar-NPCI Bank Seeding First", body:"Most MP, Maharashtra & NSP scholarship payouts use Aadhaar-based DBT. Confirm with your bank that NPCI mapping is active on your primary account before submitting." },
+  { tag:"MP & Maharashtra Portals", title:"Keep Samagra ID & Mahaswayam e-KYC Ready", body:"MP schemes require Samagra ID & income/domicile certificates; Maharashtra schemes on MahaDBT & Mahaswayam require Aadhaar e-KYC and CAP admission allotment slips." },
+  { tag:"First Paid Work", title:"Build 1 Real Local Project Before Bidding", body:"Clients and internship recruiters care more about one working sample (like a local shop site or expense sheet) than ten unfinished tutorial certificates." },
+  { tag:"Scam Protection", title:"Zero-Fee Rule for Internships & Jobs", body:"No genuine government portal or reputable company asks for a registration fee, training deposit, or WhatsApp-only task payment before hiring." }
+];
+const VAULT_DOCS = [
+  "Aadhaar + NPCI Bank Link",
+  "Income Certificate (Current Yr)",
+  "Domicile Certificate",
+  "Class 10 & 12 Marksheets",
+  "College Bonafide / Fee Receipt"
+];
+
+let page = "home", stage = load("hubStage", 0), only = true, query = "", trackStatusFilter = "ALL";
+let track = load("hubTrack", {}), trackNotes = load("hubTrackNotes", {}), resume = load("hubResume", {});
+let resumeStyle = load("hubResumeStyle", { accent:"#1e1b6e", modern:false });
+let pathTicks = load("hubPathTicks", {});
+let vault = load("hubVault", {});
+let tipIdx = load("hubTipIdx", 0) % TIPS.length;
+let todos = load("hubTodos", [
+  { id: 1, text: "Check scholarship eligibility & save top 2", done: false },
+  { id: 2, text: "Spend 25 mins learning one core skill", done: false },
+  { id: 3, text: "Update resume projects section", done: false }
+]);
+
+// Focus Timer state (25m Pomodoro)
+let focusSec = 25 * 60, focusPreset = 25, focusRunning = false, focusInt = null;
+let focusMinutesToday = load("hubFocusMins", 0);
+
+const link = (u,t,main) => `<a ${main?'class="apply"':""} href="${u}" target="_blank" rel="noopener">${t} ↗</a>`;
+
+function greetingText() {
+  const h = new Date().getHours();
+  if (h < 12) return "Good morning, Scholar";
+  if (h < 17) return "Good afternoon, Scholar";
+  return "Good evening, Scholar";
+}
+
+function updateHeroStats() {
+  const savedSchCount = Object.values(saved).filter(Boolean).length;
+  const trackedCount = Object.values(track).filter(Boolean).length;
+  const filledResume = ["name","contact","goal","edu","skills","projects","exp"].filter(k => (resume[k]||"").trim()).length;
+  $("heroStats").innerHTML = `
+    <div class="hero-stat-pill tabular"><strong>${schemes.length + ITEMS.length}</strong><span>Verified Resources</span></div>
+    <div class="hero-stat-pill tabular"><strong>${savedSchCount + trackedCount}</strong><span>My Saved</span></div>
+    <div class="hero-stat-pill tabular"><strong>${Math.round(filledResume/7*100)}%</strong><span>Resume Ready</span></div>
+  `;
+}
+
+function itemCard(o, idx = 0) {
+  const st = track[o.id] || "";
+  const noteVal = trackNotes[o.id] || "";
+  const stTag = st ? `<span class="tag ok">${esc(st)}</span>` : "";
+  return `<article class="box anim-in" style="--stagger:${Math.min(idx, 10)};">
+    <div>
+      <div>${o.stage.map(n => `<span class="tag">${["","After 12th","College","Graduate"][n]}</span>`).join("")}${stTag}</div>
+      <h3>${o.name}</h3>
+      <div class="benefit">${ico("wallet", 15)}<span>${o.earn}</span></div>
+      <p><b>Who:</b> ${o.who}</p>
+      <p><b>How to start:</b> ${o.how}</p>
+      ${o.note ? `<p class="small" style="display:flex;align-items:flex-start;gap:5px;">${ico("warn", 14)}<span>${o.note}</span></p>` : ""}
+      ${page === "track" ? `<div style="margin-top:8px;"><input type="text" data-note="${o.id}" value="${esc(noteVal)}" placeholder="Add personal note or deadline (e.g. Apply by Friday)..."></div>` : ""}
+    </div>
+    <div class="row">
+      ${link(o.url,"Open website",true)}
+      <select data-track="${o.id}" aria-label="Status for ${o.name}">
+        ${["","Saved","Applied","Interview","Selected"].map(v => `<option value="${v}" ${v===st?"selected":""}>${v || "Track status"}</option>`).join("")}
+      </select>
+    </div>
+  </article>`;
+}
+
+function listItems() {
+  const q = query.toLowerCase();
+  const found = ITEMS.filter(o =>
+    o.page === page &&
+    (!only || !stage || o.stage.includes(stage)) &&
+    (o.name+o.earn+o.who+o.how).toLowerCase().includes(q)
+  );
+  $("items").innerHTML = found.map((o, idx) => itemCard(o, idx)).join("") || '<div class="box">Nothing found. Clear the search or untick the stage filter.</div>';
+}
+
+function fmtClock(sec) {
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+}
+
+function ringOffset() {
+  const total = focusPreset * 60;
+  const r = 23, circ = 2 * Math.PI * r;
+  return circ * (1 - focusSec / total);
+}
+
+function renderFocusTodo() {
+  const wrap = $("focusWidget");
+  if (!wrap) return;
+  const doneCount = todos.filter(t => t.done).length;
+  const circ = (2 * Math.PI * 23).toFixed(2);
+  wrap.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <div>
+        <b style="font-size:15px;display:inline-flex;align-items:center;gap:7px;">${focusRunning ? '<span class="live-dot"></span>' : ico("clock", 16)} Daily Study &amp; Apply Zone</b>
+        <div class="small tabular">${focusMinutesToday} mins focused · ${doneCount}/${todos.length} tasks done</div>
+      </div>
+      <div style="display:flex;gap:4px;">
+        ${[15,25,45].map(m => `<button type="button" class="pill-btn ${focusPreset===m?"on":""}" data-fmin="${m}" style="padding:4px 9px;font-size:11.5px;">${m}m</button>`).join("")}
+      </div>
+    </div>
+    <div class="timer-face">
+      <div class="timer-ring-wrap">
+        <div class="timer-ring">
+          <svg viewBox="0 0 56 56" aria-hidden="true">
+            <circle class="bg" cx="28" cy="28" r="23"></circle>
+            <circle class="fg" id="timerRingFg" cx="28" cy="28" r="23" stroke-dasharray="${circ}" stroke-dashoffset="${ringOffset().toFixed(2)}"></circle>
+          </svg>
+        </div>
+        <div>
+          <div class="timer-clock tabular" id="timerDisplay">${fmtClock(focusSec)}</div>
+          <div class="small">${focusRunning ? "Focus session active" : "Ready when you are"}</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="main" id="timerToggle" style="padding:8px 14px;">${focusRunning ? "Pause" : "Start"}</button>
+        <button type="button" class="btn-soft" id="timerReset" style="padding:8px 11px;" title="Reset timer">${ico("reset", 15)}</button>
+      </div>
+    </div>
+    <form id="todoForm" style="display:flex;gap:7px;">
+      <input type="text" id="todoInput" placeholder="Add today's goal (e.g. Finish HTML module)..." style="padding:8px 12px;font-size:13.5px;">
+      <button type="submit" class="btn-emerald" style="padding:8px 13px;white-space:nowrap;">+ Add</button>
+    </form>
+    <div class="todo-list">
+      ${todos.map(t => `<div class="todo-row">
+        <label><input type="checkbox" data-todo="${t.id}" ${t.done?"checked":""}><span>${esc(t.text)}</span></label>
+        <button type="button" class="todo-del" data-deltodo="${t.id}" title="Remove">${ico("close", 14)}</button>
+      </div>`).join("") || '<div class="small" style="padding:6px 0;">All clear! Add a task for today.</div>'}
+    </div>
+  `;
+}
+
+function tickFocus() {
+  if (focusSec > 0) {
+    focusSec--;
+    const d = $("timerDisplay");
+    if (d) d.textContent = fmtClock(focusSec);
+    const ring = $("timerRingFg");
+    if (ring) ring.style.strokeDashoffset = ringOffset().toFixed(2);
+    if (focusSec % 60 === 0) {
+      focusMinutesToday++;
+      keep("hubFocusMins", focusMinutesToday);
+    }
+  } else {
+    clearInterval(focusInt);
+    focusRunning = false;
+    toast("Focus session complete! Take a short break.");
+    focusSec = focusPreset * 60;
+    renderFocusTodo();
+  }
+}
+
+const views = {
+  home: () => {
+    const tip = TIPS[tipIdx];
+    const vaultReady = VAULT_DOCS.filter((_, i) => vault[i]).length;
+    return `
+    <div class="home-hero-grid">
+      <div class="box anim-in" style="margin:0;--stagger:0;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+          <div>
+            <span class="tag ok">${ico("sparkles", 12)} ${greetingText()}</span>
+            <h2 style="margin:6px 0 4px;font-size:1.3rem;">Where are you in your journey?</h2>
+            <p class="small" style="margin:0;">Pick your stage to unlock a tailored daily roadmap across scholarships, skills, and jobs.</p>
+          </div>
+        </div>
+        <div class="stage-cards">
+          ${Object.entries(STAGES).map(([n,info]) => `
+            <button type="button" class="stage-card ${stage==n?"on":""}" data-stage="${n}">
+              <span class="st-ico">${ico(info.ico, 18)}</span>
+              <span>${info.label}</span>
+              <span class="st-sub">${info.sub}</span>
+            </button>
+          `).join("")}
+        </div>
+        ${stage ? `
+          <div style="margin-top:16px;">
+            <b style="font-size:14.5px;display:inline-flex;align-items:center;gap:6px;">${ico("target", 16)} Your Next 4 Steps</b>
+            <div class="plan-list">
+              ${PLANS[stage].map(([p,t],i) => `
+                <button type="button" class="plan-step" data-go="${p}">
+                  <span class="plan-num">${i+1}</span>
+                  <span>${t} →</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        ` : `<div class="small" style="margin-top:14px;">Choose one stage above to generate your personal 4-step plan.</div>`}
+      </div>
+
+      <div class="box focus-box anim-in" style="margin:0;--stagger:1;" id="focusWidget"></div>
+    </div>
+
+    <div class="insights-grid">
+      <div class="box anim-in" style="margin:0;--stagger:2;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span class="tag">${ico("sparkles", 12)} Student Guide · ${tip.tag}</span>
+          <button type="button" class="pill-btn" data-nexttip style="padding:4px 10px;font-size:12px;">Next tip →</button>
+        </div>
+        <div class="insight-pill" key="${tipIdx}">
+          <b style="display:block;font-size:14.5px;margin-bottom:3px;">${tip.title}</b>
+          <span class="small" style="color:var(--text);opacity:0.88;">${tip.body}</span>
+        </div>
+      </div>
+
+      <div class="box anim-in" style="margin:0;--stagger:3;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <b style="font-size:14.5px;display:inline-flex;align-items:center;gap:6px;">${ico("list", 15)} Application Document Vault</b>
+          <span class="tag ok tabular">${vaultReady}/${VAULT_DOCS.length} ready</span>
+        </div>
+        <div class="bar" style="margin-top:8px;"><i style="width:${vaultReady/VAULT_DOCS.length*100}%"></i></div>
+        <div class="vault-chips">
+          ${VAULT_DOCS.map((doc, i) => `
+            <label class="vault-chip ${vault[i]?"ready":""}">
+              <input type="checkbox" data-vault="${i}" ${vault[i]?"checked":""}>
+              ${ico(vault[i] ? "check" : "resume", 13)}
+              <span>${doc}</span>
+            </label>
+          `).join("")}
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 10px;flex-wrap:wrap;gap:8px;">
+      <h2 style="margin:0;font-size:1.15rem;">Explore Hub Tools</h2>
+      <div class="quick-jump" style="margin:0;">
+        <button type="button" data-schjump="Madhya Pradesh">MP Scholarships (8)</button>
+        <button type="button" data-schjump="Maharashtra">Maharashtra Scholarships (6)</button>
+        <button type="button" data-schjump="National">Central Schemes (2)</button>
+      </div>
+    </div>
+    <div class="grid">
+      ${PAGES.slice(1).map((p, idx) => {
+        const count = p[0]==="scholar" ? schemes.length + " schemes" : p[0]==="learn" ? PATHS.length + " skill paths" : ITEMS.filter(x=>x.page===p[0]).length ? ITEMS.filter(x=>x.page===p[0]).length + " links" : "Interactive tool";
+        const [bg, fg] = PAGE_ACCENT[p[0]] || ["var(--primary-soft)", "var(--primary)"];
+        return `<button type="button" class="tile anim-in" style="--stagger:${idx};" data-go="${p[0]}">
+          <div class="tile-head">
+            <div class="tile-ico" style="--tile-bg:${bg};--tile-fg:${fg};">${ico(p[1], 21)}</div>
+            <span class="tile-badge">${count}</span>
+          </div>
+          <strong>${p[2]}</strong>
+          <span class="desc">${p[4]}</span>
+          <span class="tile-arrow">Open ${p[2]} →</span>
+        </button>`;
+      }).join("")}
+    </div>
+  `;
+  },
+
+  learn: () => `
+    <div class="box anim-in" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h2 style="margin:0 0 4px;font-size:1.2rem;">Skill → Practice Project → First Income → First Job</h2>
+        <div class="small">Pick <b>one</b> path, finish one practice project in 2–4 weeks, and track every milestone.</div>
+      </div>
+      <span class="tag ok">${ico("check", 13)} ${Object.values(pathTicks).filter(Boolean).length} / ${PATHS.length * 4} milestones completed</span>
+    </div>
+    <div class="grid">
+      ${PATHS.map((p, idx) => {
+        const stages = [
+          ["1. Learn", p[2]],
+          ["2. Practise", p[4]],
+          ["3. First Earn", p[5]],
+          ["4. Target Role", p[6]]
+        ];
+        const done = stages.filter((_,j) => pathTicks[idx+"-"+j]).length;
+        return `<article class="box">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <h3 style="margin:0;display:flex;align-items:center;gap:8px;">
+                <span class="tile-ico" style="width:32px;height:32px;border-radius:10px;">${ico(p[0], 17)}</span>
+                <span>${p[1]}</span>
+              </h3>
+              <span class="tag ${done===4?"ok":""}">${done}/4</span>
+            </div>
+            <div class="bar" style="margin:10px 0;"><i style="width:${done/4*100}%"></i></div>
+            <div class="roadmap-steps">
+              ${stages.map(([st, txt], j) => {
+                const ck = !!pathTicks[idx+"-"+j];
+                return `<label class="rm-step ${ck?"checked":""}">
+                  <input type="checkbox" data-pathtick="${idx}-${j}" ${ck?"checked":""}>
+                  <span><b>${st}:</b> ${txt}</span>
+                </label>`;
+              }).join("")}
+            </div>
+          </div>
+          <div class="row">${link(p[3],"Start free course",true)}</div>
+        </article>`;
+      }).join("")}
+    </div>
+    <p class="small" style="margin-top:14px;">Course fees, certificates and exam fees differ between websites. Earnings depend on skill, consistency and client demand.</p>
+  `,
+
+  resume: () => {
+    const fields = [["name","Full name"],["contact","Phone, email, city, LinkedIn/GitHub"],["goal","Career goal (1–2 lines)",1],["edu","Education (Degree, College, Marks/CGPA)",1],["skills","Skills (Tools, languages, strengths)",1],["projects","Projects (What you built & result)",1],["exp","Internships, work & achievements",1]];
+    const filled = fields.filter(([k]) => (resume[k]||"").trim()).length;
+    return `
+    <div class="box" id="hubTop" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div style="min-width:220px;flex:1;">
+        <b>Resume Readiness: ${filled}/7 sections</b>
+        <div class="bar" style="margin-top:6px;"><i style="width:${filled/7*100}%"></i></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span class="small">Style:</span>
+        ${[["#1e1b6e","Classic Indigo"],["#065f46","Emerald"],["#0f172a","Charcoal"]].map(([c,lbl]) =>
+          `<button type="button" class="pill-btn ${resumeStyle.accent===c?"on":""}" data-rcolor="${c}">${lbl}</button>`
+        ).join("")}
+        <button type="button" class="pill-btn ${resumeStyle.modern?"on":""}" data-rmodern>${resumeStyle.modern?"Modern Sans":"Classic Serif"}</button>
+        <button type="button" class="btn-soft" data-rsample>${ico("sparkles", 14)} Load Sample</button>
+      </div>
+    </div>
+    <div class="two">
+      <form class="box" id="resumeForm">
+        ${fields.map(([k,t,big]) => `<label><span>${t}</span>${big ? `<textarea rows="3" name="${k}">${esc(resume[k]||"")}</textarea>` : `<input type="text" name="${k}" value="${esc(resume[k]||"")}">`}</label>`).join("")}
+        <div class="row">
+          <button type="button" class="main" data-print>${ico("print", 15)} Save as PDF / Print</button>
+          <button type="button" class="btn-soft" data-rcopy>${ico("copy", 15)} Copy Text</button>
+          <button type="button" class="btn-soft" data-clear>Clear</button>
+        </div>
+        <p class="small" style="margin-bottom:0;">Saved only in this browser. Clear it if using a shared college computer.</p>
+      </form>
+      <div class="box ${resumeStyle.modern?"modern":""}" id="paper" style="--paper-accent:${resumeStyle.accent};"></div>
+    </div>`;
+  },
+
+  track: () => {
+    const statuses = ["Saved","Applied","Interview","Selected"];
+    const counts = Object.fromEntries(statuses.map(s => [s, Object.values(track).filter(v => v === s).length]));
+    const mine = ITEMS.filter(o => track[o.id] && (trackStatusFilter === "ALL" || track[o.id] === trackStatusFilter));
+    const sch = schemes.filter((s,i) => saved[i]);
+    return `
+      <div class="pipeline">
+        <div class="pipe-card tabular"><strong>${sch.length}</strong><span class="small">Saved Scholarships</span></div>
+        ${statuses.map(st => `<div class="pipe-card tabular"><strong>${counts[st]}</strong><span class="small">${st}</span></div>`).join("")}
+      </div>
+      <div class="box" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          ${["ALL", ...statuses].map(st => `<button type="button" class="pill-btn ${trackStatusFilter===st?"on":""}" data-tfilter="${st}">${st==="ALL"?"All Tracked":st}</button>`).join("")}
+        </div>
+        <button type="button" class="btn-soft" data-exporttrack>${ico("copy", 15)} Copy Summary</button>
+      </div>
+      ${mine.length ? `<div class="grid">${mine.map(itemCard).join("")}</div>` : '<div class="box">No tracked opportunities in this status yet. Open Internships, Pune, Freelance, or First Job and choose "Track status".</div>'}
+      ${sch.length ? `<h3 style="margin:22px 0 12px;display:flex;align-items:center;gap:8px;">${ico("scholar", 20)} Saved Scholarships (${sch.length})</h3>
+        <div class="grid">${sch.map(s => {
+          const i = schemes.indexOf(s);
+          const done = s.docs.filter((_,j) => ticked[i+"-"+j]).length;
+          return `<article class="box">
+            <div>
+              <span class="tag">${s.state}</span>
+              <span class="tag ok">${done}/${s.docs.length} docs ready</span>
+              <h3>${s.name}</h3>
+              <div class="benefit">${s.benefit}</div>
+            </div>
+            <div class="row">
+              ${link(s.apply,"Apply",true)}
+              <button type="button" class="btn-soft" data-gotosch="${i}">Inspect in Finder</button>
+            </div>
+          </article>`;
+        }).join("")}</div>` : ""}
+    `;
+  },
+
+  safe: () => `
+    <div class="two">
+      <div class="box">
+        <h2 style="margin:0 0 6px;font-size:1.2rem;display:flex;align-items:center;gap:8px;">${ico("safe", 20)} Job &amp; Internship Scam Detector</h2>
+        <p class="small">Tick everything that matches the offer or message you received:</p>
+        ${FLAGS.map(f => `<label class="doc-item" style="padding:7px 0;border-bottom:1px dashed var(--border);"><input type="checkbox" data-flag> <span style="text-decoration:none">${f}</span></label>`).join("")}
+        <div id="verdict" class="verdict-box">${ico("check", 18)} <span>No warning signs ticked yet. Still verify the company website &amp; email domain.</span></div>
+      </div>
+      <div class="box">
+        <h3 style="margin-top:0;display:flex;align-items:center;gap:8px;">${ico("warn", 18)} Emergency &amp; Golden Rules</h3>
+        <ul>
+          <li><b>Zero fee rule:</b> Genuine employers and government portals never charge a "security deposit", "kit fee", or "verification fee" to offer a job.</li>
+          <li><b>Verify domains:</b> Government portals end in <code>.gov.in</code> or <code>.nic.in</code>.</li>
+          <li><b>Written terms for freelance:</b> Always confirm scope, rate, and milestone payment before delivering final files.</li>
+        </ul>
+        <div class="miss" style="margin-top:12px;">
+          <b>Already paid money or shared OTP/bank details?</b><br>
+          Call India's Cyber Crime Helpline <b>1930</b> immediately and file a report online.
+        </div>
+        <div class="row">${link("https://cybercrime.gov.in","Report at Cybercrime Portal",true)}</div>
+      </div>
+    </div>
+  `
+};
+
+function draw() {
+  if (views[page]) {
+    $("hub").innerHTML = views[page]();
+    if (page === "home") renderFocusTodo();
+  } else {
+    $("hub").innerHTML = `
+      <div class="box" id="hubTop" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div class="search-wrap">
+          <span class="search-ico">${ico("search", 16)}</span>
+          <input type="search" id="find" placeholder="Search this section..." value="${esc(query)}">
+        </div>
+        ${stage ? `<label class="doc-item" style="margin:0;"><input type="checkbox" id="only" ${only?"checked":""}> Show only options for: <b>${STAGES[stage].label}</b></label>` : ''}
+      </div>
+      <div class="grid" id="items"></div>`;
+    listItems();
+  }
+  if (page === "resume") paper();
+  updateHeroStats();
+}
+
+function paper() {
+  const part = (t,v) => v ? `<h4>${t}</h4><div class="sec-body">${esc(v)}</div>` : "";
+  $("paper").innerHTML = `<h2>${esc(resume.name || "Your Name")}</h2><div class="paper-sub">${esc(resume.contact || "Phone · Email · City · Portfolio")}</div>`
+    + part("Career Goal",resume.goal) + part("Education",resume.edu) + part("Skills",resume.skills) + part("Projects",resume.projects) + part("Experience & Achievements",resume.exp);
+}
+
+function go(p) {
+  page = p; query = "";
+  const info = PAGES.find(x => x[0] === p), sch = p === "scholar", results = sch && !$("result").classList.contains("hide");
+  $("kicker").innerHTML = `${ico(info[1], 14)} ${info[2]} · Student Companion`;
+  $("title").textContent = info[3];
+  $("subtitle").textContent = info[4];
+  $("scholar").classList.toggle("hide", !sch);
+  $("hub").classList.toggle("hide", sch);
+  $("mainHeader").classList.toggle("compact", results);
+  $("headerActions").classList.toggle("hide", !results);
+  document.body.classList.toggle("resume", p === "resume");
+  $("nav").innerHTML = PAGES.map(x => `<button type="button" class="${x[0]===p?"on":""}" data-go="${x[0]}">${ico(x[1], 15)} ${x[2]}</button>`).join("");
+  if (!sch) draw();
+  updateHeroStats();
+  scrollTo(0,0);
+}
+
+// ---------- GLOBAL & HUB EVENTS ----------
+$("brandHome").onclick = () => go("home");
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-go],[data-stage],[data-print],[data-clear],[data-fmin],[data-deltodo],[data-rcolor],[data-rmodern],[data-rsample],[data-rcopy],[data-tfilter],[data-exporttrack],[data-gotosch],[data-nexttip],[data-schjump]");
+  if (b) {
+    if (b.dataset.go) go(b.dataset.go);
+    else if (b.dataset.schjump) {
+      stateFilter = b.dataset.schjump;
+      tab = "all";
+      go("scholar");
+      showResults();
+    }
+    else if (b.dataset.stage) { stage = Number(b.dataset.stage); keep("hubStage",stage); draw(); toast("Stage updated"); }
+    else if (b.hasAttribute("data-nexttip")) { tipIdx = (tipIdx + 1) % TIPS.length; keep("hubTipIdx", tipIdx); draw(); }
+    else if (b.hasAttribute("data-print")) print();
+    else if (b.hasAttribute("data-clear")) { resume = {}; keep("hubResume",resume); draw(); toast("Resume cleared"); }
+    else if (b.dataset.fmin) {
+      focusPreset = Number(b.dataset.fmin);
+      focusSec = focusPreset * 60;
+      clearInterval(focusInt); focusRunning = false;
+      renderFocusTodo();
+    }
+    else if (b.dataset.deltodo) {
+      const id = Number(b.dataset.deltodo);
+      todos = todos.filter(t => t.id !== id);
+      keep("hubTodos", todos);
+      renderFocusTodo();
+    }
+    else if (b.dataset.rcolor) { resumeStyle.accent = b.dataset.rcolor; keep("hubResumeStyle", resumeStyle); draw(); }
+    else if (b.hasAttribute("data-rmodern")) { resumeStyle.modern = !resumeStyle.modern; keep("hubResumeStyle", resumeStyle); draw(); }
+    else if (b.hasAttribute("data-rsample")) {
+      resume = {
+        name: "Aarav Deshmukh",
+        contact: "+91 98XXX XXXXX · aarav.dev@example.com · Pune, Maharashtra",
+        goal: "Second-year B.Tech Computer Science student seeking a summer web development internship to build fast, accessible web products.",
+        edu: "B.Tech in Computer Science, Savitribai Phule Pune University (2024–2028) — 8.6 CGPA\nClass 12 (HSC), Maharashtra State Board — 84.2%",
+        skills: "HTML5, CSS3, JavaScript, Python, Git, SQL, Responsive UI Design",
+        projects: "• Local Shop Billing & Catalog Site: Built a mobile-friendly storefront for a Pune stationery shop using HTML/CSS/JS.\n• Expense Tracker Dashboard: Automated monthly student budget charts with CSV export.",
+        exp: "• Finalist, College Hackathon 2026 (Built student utility prototype in 24 hours)\n• Volunteer, NSS Campus Literacy Drive"
+      };
+      keep("hubResume", resume);
+      draw();
+      toast("Sample resume loaded");
+    }
+    else if (b.hasAttribute("data-rcopy")) {
+      const text = [resume.name, resume.contact, resume.goal, resume.edu, resume.skills, resume.projects, resume.exp].filter(Boolean).join("\n\n");
+      navigator.clipboard?.writeText(text).then(() => toast("Resume text copied")).catch(() => toast("Copy unavailable"));
+    }
+    else if (b.dataset.tfilter) { trackStatusFilter = b.dataset.tfilter; draw(); }
+    else if (b.hasAttribute("data-exporttrack")) {
+      const lines = ITEMS.filter(o => track[o.id]).map(o => `[${track[o.id]}] ${o.name} — ${o.url}${trackNotes[o.id] ? " ("+trackNotes[o.id]+")" : ""}`);
+      const schLines = schemes.filter((_,i) => saved[i]).map(s => `[Scholarship Saved] ${s.name} — ${s.apply}`);
+      const txt = [...lines, ...schLines].join("\n") || "Nothing tracked yet.";
+      navigator.clipboard?.writeText(txt).then(() => toast("Tracker summary copied")).catch(() => toast("Copy unavailable"));
+    }
+    else if (b.dataset.gotosch !== undefined) {
+      selectedSourceIdx = Number(b.dataset.gotosch);
+      tab = "saved";
+      go("scholar");
+      showResults();
+    }
+    return;
+  }
+
+  if (e.target.id === "timerToggle") {
+    if (focusRunning) {
+      clearInterval(focusInt);
+      focusRunning = false;
+    } else {
+      focusRunning = true;
+      focusInt = setInterval(tickFocus, 1000);
+    }
+    renderFocusTodo();
+  } else if (e.target.id === "timerReset") {
+    clearInterval(focusInt);
+    focusRunning = false;
+    focusSec = focusPreset * 60;
+    renderFocusTodo();
+  }
+});
+
+$("hub").addEventListener("input", e => {
+  if (e.target.id === "find") { query = e.target.value; listItems(); }
+  if (e.target.closest("#resumeForm")) {
+    resume[e.target.name] = e.target.value;
+    keep("hubResume",resume);
+    paper();
+    updateHeroStats();
+  }
+  if (e.target.dataset.note) {
+    trackNotes[e.target.dataset.note] = e.target.value;
+    keep("hubTrackNotes", trackNotes);
+  }
+});
+
+$("hub").addEventListener("change", e => {
+  const t = e.target;
+  if (t.id === "only") { only = t.checked; listItems(); }
+  if (t.dataset.track) {
+    track[t.dataset.track] = t.value;
+    keep("hubTrack",track);
+    toast(t.value ? "Tracker: " + t.value : "Removed from tracker");
+    updateHeroStats();
+    if (page === "track") draw();
+  }
+  if (t.dataset.todo) {
+    const id = Number(t.dataset.todo);
+    todos = todos.map(x => x.id === id ? { ...x, done: t.checked } : x);
+    keep("hubTodos", todos);
+    renderFocusTodo();
+  }
+  if (t.dataset.vault !== undefined) {
+    vault[t.dataset.vault] = t.checked;
+    keep("hubVault", vault);
+    draw();
+    return;
+  }
+  if (t.dataset.pathtick) {
+    pathTicks[t.dataset.pathtick] = t.checked;
+    keep("hubPathTicks", pathTicks);
+    draw();
+  }
+  if (t.hasAttribute("data-flag")) {
+    const n = $("hub").querySelectorAll("[data-flag]:checked").length;
+    const v = $("verdict");
+    if (n === 0) {
+      v.className = "verdict-box";
+      v.innerHTML = `${ico("check", 18)} <span>No warning signs ticked. Still verify the company website &amp; email domain.</span>`;
+    } else if (n === 1) {
+      v.className = "verdict-box warn";
+      v.innerHTML = `${ico("warn", 18)} <span>1 warning sign ticked. Verify carefully before sharing any documents or money.</span>`;
+    } else {
+      v.className = "verdict-box danger";
+      v.innerHTML = `${ico("alert", 18)} <span>${n} warning signs! High scam risk — do NOT pay money or share personal documents.</span>`;
+    }
+  }
+});
+
+$("hub").addEventListener("submit", e => {
+  e.preventDefault();
+  if (e.target.id === "todoForm") {
+    const inp = $("todoInput");
+    const val = inp.value.trim();
+    if (!val) return;
+    todos.unshift({ id: Date.now(), text: val, done: false });
+    keep("hubTodos", todos);
+    renderFocusTodo();
+    toast("Task added");
+  }
+});
+
+// Keep hero stats synced when saving/resetting scholarships
+document.addEventListener("click", e => {
+  if (e.target.closest("[data-save],#restart")) {
+    keep("hubSch", saved);
+    updateHeroStats();
+  }
+});
+
+// ---------- QUICK SEARCH MODAL (Press / ) ----------
+function renderCmdHits(q = "") {
+  const s = q.trim().toLowerCase();
+  const hits = [
+    ...schemes.map((x, idx) => ({ kind:"Scholarship", title:x.name, sub:x.state + " · " + x.benefit, act:() => { selectedSourceIdx=idx; if (!(answers.level && answers.state && answers.income !== undefined && answers.marks !== undefined)) tab="all"; go("scholar"); showResults(); } })),
+    ...ITEMS.map(x => ({ kind:PAGES.find(p=>p[0]===x.page)[2], title:x.name, sub:x.earn, act:() => { go(x.page); } })),
+    ...PATHS.map(x => ({ kind:"Skill Path", title:x[1], sub:x[2] + " → " + x[6], act:() => go("learn") }))
+  ].filter(h => !s || (h.title + " " + h.sub + " " + h.kind).toLowerCase().includes(s)).slice(0, 14);
+
+  const box = $("cmdHits");
+  box.innerHTML = hits.map((h, i) => `
+    <button type="button" class="hit-item" data-cmd="${i}">
+      <span><b>${esc(h.title)}</b><br><span class="small">${esc(h.sub)}</span></span>
+      <span class="tag">${esc(h.kind)}</span>
+    </button>
+  `).join("") || '<div class="small" style="padding:10px;">No matching items found.</div>';
+
+  box.onclick = e => {
+    const btn = e.target.closest("[data-cmd]");
+    if (!btn) return;
+    $("cmdModal").classList.add("hide");
+    hits[Number(btn.dataset.cmd)].act();
+  };
+}
+
+function openCmd() {
+  $("cmdModal").classList.remove("hide");
+  $("cmdInput").value = "";
+  renderCmdHits("");
+  setTimeout(() => $("cmdInput").focus(), 20);
+}
+$("openCmd").onclick = openCmd;
+$("closeCmd").onclick = () => $("cmdModal").classList.add("hide");
+$("cmdModal").onclick = e => { if (e.target === $("cmdModal")) $("cmdModal").classList.add("hide"); };
+$("cmdInput").addEventListener("input", e => renderCmdHits(e.target.value));
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && !["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)) {
+    e.preventDefault();
+    openCmd();
+  } else if (e.key === "Escape") {
+    $("cmdModal").classList.add("hide");
+  }
+});
+
+// Live hero ticker & cursor-tracking card sheen
+const TICKER_ITEMS = [
+  "16 MP, Maharashtra & Central Scholarships indexed",
+  "25-min Deep Work Timer + Daily Goal Tracker",
+  "Instant Resume PDF Export & Scam Detector",
+  "Verified Official Portal Links & Document Checklists"
+];
+let tickerPos = 0;
+setInterval(() => {
+  const el = $("tickerText");
+  if (!el) return;
+  tickerPos = (tickerPos + 1) % TICKER_ITEMS.length;
+  el.style.animation = "none";
+  void el.offsetWidth;
+  el.textContent = TICKER_ITEMS[tickerPos];
+  el.style.animation = "tickerSlide 0.35s ease";
+}, 4200);
+
+document.addEventListener("mousemove", e => {
+  const card = e.target.closest(".box, .tile");
+  if (!card) return;
+  const r = card.getBoundingClientRect();
+  card.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+  card.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+});
+
+go("home");
+</script>
+</body>
+</html>
